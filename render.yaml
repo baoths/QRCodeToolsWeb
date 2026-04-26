@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: qrcode-tools
+    env: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEFAULT_LANGUAGE
+        value: en
+      - key: ENABLE_REGION_LOOKUP
+        value: "true"
+      - key: REGION_LOOKUP_TIMEOUT_MS
+        value: "1200"
